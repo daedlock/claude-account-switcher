@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root { --bg:#faf9f5; --fg:#1f1e1d; --muted:#73726c; --line:#e5e3da; --accent:#c96442; --card:#fff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#262624; --fg:#f5f4ee; --muted:#a6a39b; --line:#3d3d3a; --card:#30302e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; width:320px; font:13px/1.4 system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+    header { padding:12px 14px; border-bottom:1px solid var(--line); }
+    h1 { font-size:14px; margin:0 0 2px; }
+    #current { color:var(--muted); font-size:12px; word-break:break-all; }
+    ul { list-style:none; margin:0; padding:8px; }
+    li { display:flex; align-items:center; gap:8px; padding:8px; border-radius:8px; background:var(--card); border:1px solid var(--line); margin-bottom:6px; }
+    li.active { border-color:var(--accent); }
+    .info { flex:1; min-width:0; }
+    .label { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:text; }
+    .meta { color:var(--muted); font-size:11px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    button { font:inherit; border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:6px; padding:4px 10px; cursor:pointer; }
+    button:hover { border-color:var(--accent); }
+    button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    button:disabled { opacity:.5; cursor:default; }
+    button.del { padding:4px 7px; color:var(--muted); }
+    button.del.confirm { color:#fff; background:#b3261e; border-color:#b3261e; }
+    .actions { display:flex; gap:6px; padding:0 8px 10px; }
+    .actions button { flex:1; padding:7px; }
+    .empty { color:var(--muted); text-align:center; padding:16px 8px; }
+    #status { color:var(--muted); font-size:11px; padding:0 14px 10px; min-height:14px; }
+    .tabs { display:flex; gap:4px; margin-bottom:8px; background:var(--line); padding:3px; border-radius:8px; }
+    .tabs button { flex:1; border:0; background:transparent; padding:4px; }
+    .tabs button.on { background:var(--card); font-weight:600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="tabs">
+      <button data-svc="claude">Claude.ai</button>
+      <button data-svc="console">Console</button>
+    </div>
+    <h1 id="title">Claude accounts</h1>
+    <div id="current">Checking…</div>
+  </header>
+  <ul id="list"></ul>
+  <div class="actions">
+    <button id="save">Save current</button>
+    <button id="add" class="primary">+ Add account</button>
+  </div>
+  <div id="status"></div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
