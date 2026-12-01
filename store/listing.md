@@ -61,7 +61,7 @@ No. All code ships in the package.
 - Certify: not sold, not used for unrelated purposes, not used for creditworthiness.
 
 ## Privacy policy URL
-https://github.com/daedlock/claude-account-switcher/blob/main/PRIVACY.md
+https://github.com/daedlock/claude-account-switcher/blob/master/PRIVACY.md
 
 ## Assets
 - Icon: `icons/icon-128.png`
